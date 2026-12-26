@@ -1,12 +1,9 @@
 :root {
-  --pine: #16302a;
-  --pine-light: #24483f;
-  --berry: #8c1f2b;
-  --berry-dark: #6d1620;
-  --paper: #fbf8f1;
-  --ink: #26302c;
-  --ink-soft: #5d6862;
-  --gilt: #ecd9a8;
+  --paper: #f8f5ef;
+  --ink: #2f2a25;
+  --ink-soft: #6f655b;
+  --line: #ddd5c9;
+  --controls-height: 60px;
 }
 
 * {
@@ -20,7 +17,7 @@ html {
 }
 
 body {
-  background: var(--pine);
+  background: var(--paper);
   color: var(--ink);
   font-family: 'Fraunces Variable', Georgia, serif;
   line-height: 1.5;
@@ -36,274 +33,171 @@ button {
 }
 
 :focus-visible {
-  outline: 3px solid var(--gilt);
+  outline: 2px solid var(--ink);
   outline-offset: 3px;
 }
 
-.table {
+h1,
+h2 {
+  font-weight: 400;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.book {
   min-height: 100vh;
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  background: radial-gradient(ellipse at 50% 35%, var(--pine-light), var(--pine) 70%);
 }
 
 .stage {
   flex: 1;
   display: grid;
   place-items: center;
-  padding: 24px 16px;
-  perspective: 2200px;
+  padding: 16px 16px 8px;
   overflow-x: clip;
   touch-action: pan-y pinch-zoom;
 }
 
-/* Cover and back cover */
+/* Pages: words under the photo by default, beside it when that shows the photo larger */
 
-.cover {
-  width: min(540px, 100%, calc((100dvh - 130px) * 0.76));
-  min-width: min(290px, 100%);
-  aspect-ratio: 0.76;
-  padding: 34px 32px 24px 44px;
+.page {
+  /* Space kept free for everything on the screen that is not the photo. */
+  --reserved: 232px;
+  --photo-height: max(180px, calc(100dvh - var(--reserved)));
+  width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  text-align: center;
-  color: var(--gilt);
-  background: linear-gradient(90deg, var(--berry-dark) 0 4%, #5a1019 4.4%, var(--berry) 6.5%);
-  border-radius: 3px 8px 8px 3px;
-  box-shadow: 0 24px 50px rgb(0 0 0 / 0.4);
-  animation: appear 0.5s ease-out;
-}
-
-.cover-photo {
-  flex: 1;
-  min-height: 0;
-  width: 100%;
-  object-fit: cover;
-  border: 1px solid var(--gilt);
-  outline: 1px solid var(--gilt);
-  outline-offset: 5px;
-}
-
-.cover h1,
-.cover h2 {
-  margin-top: 24px;
-  font-size: clamp(1.7rem, 4.5vw, 2.4rem);
-  font-weight: 500;
-  line-height: 1.12;
-  text-wrap: balance;
-}
-
-.cover-subtitle {
-  margin-top: 4px;
-  font-size: 1.05rem;
-}
-
-.text-button {
-  margin-top: 16px;
-  padding: 10px 20px;
-  color: var(--berry-dark);
-  background: var(--gilt);
-  border-radius: 4px;
-  font-weight: 600;
-  transition: background-color 0.2s;
-}
-
-.text-button:hover {
-  background: #f8ebc8;
-}
-
-.cover-note {
-  margin-top: 12px;
-  font-size: 0.85rem;
-  font-style: italic;
-}
-
-.back-cover {
-  justify-content: center;
-  padding: 34px 44px 24px 32px;
-  background: linear-gradient(270deg, var(--berry-dark) 0 4%, #5a1019 4.4%, var(--berry) 6.5%);
-  border-radius: 8px 3px 3px 8px;
-}
-
-.back-cover h2 {
-  margin-top: 0;
-}
-
-.back-cover p {
-  margin: 14px 0 8px;
-  max-width: 28ch;
-}
-
-/* Spreads: stacked pages by default, facing pages when there is room */
-
-.spread {
-  width: min(560px, 100%);
-  background: var(--paper);
-  border-radius: 4px;
-  box-shadow: 0 24px 50px rgb(0 0 0 / 0.35);
+  gap: 20px;
   animation: slide-forward 0.35s ease-out;
 }
 
-.back .spread {
+.back .page {
   animation-name: slide-back;
 }
 
-.page {
-  display: flex;
-  flex-direction: column;
-  padding: 18px;
-}
-
-.page-right {
-  gap: 20px;
-  padding-top: 8px;
-}
-
-.page h2 {
-  font-size: 2rem;
-  font-weight: 500;
-  line-height: 1.1;
-  color: var(--berry);
-}
-
-.dateline {
-  margin-top: 6px;
-  font-style: italic;
-  color: var(--ink-soft);
-}
-
-.story {
-  margin-top: 12px;
-  max-width: 52ch;
-}
-
 .photo {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  min-height: 0;
-}
-
-.photo button {
   display: block;
-  flex: 1;
-  min-height: 0;
-  overflow: hidden;
+  flex: none;
+  width: min(100%, calc(var(--photo-height) * var(--ratio)));
   cursor: zoom-in;
-}
-
-.photo button:focus-visible {
-  outline-color: var(--berry);
 }
 
 .photo img {
   display: block;
   width: 100%;
-  height: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  transition: transform 0.5s ease-out;
+  height: auto;
+  background: var(--line);
+  border-radius: 2px;
+  box-shadow: 0 1px 2px rgb(47 42 37 / 0.12), 0 10px 30px rgb(47 42 37 / 0.12);
 }
 
-.photo button:hover img {
-  transform: scale(1.025);
+.words {
+  max-width: 620px;
+  text-align: center;
 }
 
-.photo figcaption {
-  padding-top: 8px;
-  font-size: 0.92rem;
-  line-height: 1.35;
+.label {
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+  font-style: italic;
   color: var(--ink-soft);
 }
 
-.photo-row {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 16px;
+.caption {
+  font-size: clamp(1.06rem, 0.98rem + 0.4vw, 1.3rem);
+  text-wrap: pretty;
 }
 
-.folio {
-  display: none;
+.cover {
+  --reserved: 350px;
+  --photo-height: max(320px, calc(100dvh - var(--reserved)));
 }
 
-@media (min-width: 900px) and (min-height: 600px) {
-  .spread {
-    width: min(1240px, 100%, calc((100dvh - 130px) * 1.55));
-    aspect-ratio: 1.55;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    background: none;
-    transform-style: preserve-3d;
-    animation: none;
+.cover h1,
+.back-cover h2 {
+  font-size: clamp(1.7rem, 1.3rem + 1.9vw, 3rem);
+}
+
+.cover .caption {
+  margin-top: 10px;
+  color: var(--ink-soft);
+}
+
+.back-cover {
+  max-width: 560px;
+  text-align: center;
+  animation: appear 0.5s ease-out;
+}
+
+.text-button {
+  margin-top: 18px;
+  padding: 9px 22px;
+  border: 1px solid var(--ink-soft);
+  border-radius: 99px;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.text-button:hover {
+  color: var(--paper);
+  background: var(--ink);
+}
+
+@media (min-width: 700px) {
+  .stage {
+    padding: 28px 40px 12px;
   }
 
   .page {
-    position: relative;
-    min-height: 0;
-    min-width: 0;
-    padding: 32px 32px 44px;
-    background: var(--paper);
+    --reserved: 226px;
   }
 
-  .page-left {
-    border-radius: 5px 0 0 5px;
-    background: linear-gradient(270deg, #ddd6c7, var(--paper) 9%);
-    transform-origin: right center;
+  .cover {
+    --reserved: 370px;
+  }
+}
+
+@media (min-width: 700px) and (min-aspect-ratio: 5/4) {
+  .portrait {
+    --reserved: 116px;
+    flex-direction: row;
+    justify-content: center;
+    gap: clamp(28px, 5vw, 72px);
   }
 
-  .page-right {
+  .portrait .words {
+    flex: 0 1 400px;
+    text-align: left;
+  }
+}
+
+/* Phones held sideways */
+@media (max-height: 560px) and (min-aspect-ratio: 5/4) {
+  .stage {
+    padding: 12px 24px 4px;
+  }
+
+  .page {
+    --reserved: 80px;
+    --photo-height: max(180px, calc(100dvh - var(--reserved)));
+    flex-direction: row;
+    justify-content: center;
     gap: 24px;
-    border-radius: 0 5px 5px 0;
-    background: linear-gradient(90deg, #ddd6c7, var(--paper) 9%);
-    transform-origin: left center;
   }
 
-  .forward .page-left {
-    animation: turn-left 0.55s ease-out;
+  .photo {
+    width: min(62%, calc(var(--photo-height) * var(--ratio)));
   }
 
-  .back .page-right {
-    animation: turn-right 0.55s ease-out;
+  .page .words {
+    flex: 0 1 340px;
+    text-align: left;
   }
 
-  .page > .photo,
-  .photo-row {
-    flex: 1;
-    min-height: 0;
-  }
-
-  .photo-row {
-    grid-auto-rows: minmax(0, 1fr);
-  }
-
-  .photo img {
-    aspect-ratio: auto;
-  }
-
-  .photo-row figcaption {
-    min-height: calc(2lh + 8px);
-  }
-
-  .page h2 {
-    font-size: clamp(2rem, 3.2vw, 2.7rem);
-  }
-
-  .folio {
-    display: block;
-    position: absolute;
-    bottom: 14px;
-    font-size: 0.82rem;
-    color: var(--ink-soft);
-  }
-
-  .page-left .folio {
-    left: 32px;
-  }
-
-  .page-right .folio {
-    right: 32px;
+  .cover h1 {
+    font-size: 1.5rem;
   }
 }
 
@@ -313,13 +207,21 @@ button {
   position: sticky;
   bottom: 0;
   z-index: 1;
+  min-height: var(--controls-height);
+  padding: 6px 16px calc(6px + env(safe-area-inset-bottom));
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 14px;
-  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
-  color: var(--gilt);
-  background: var(--pine);
+  gap: 12px;
+  background: var(--paper);
+}
+
+.page-number {
+  min-width: 84px;
+  text-align: center;
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
 }
 
 .round-button {
@@ -329,45 +231,16 @@ button {
   height: 46px;
   flex: none;
   border-radius: 50%;
-  color: var(--gilt);
-  background: var(--pine-light);
   transition: background-color 0.2s;
 }
 
 .round-button:hover:not(:disabled) {
-  background: #356358;
+  background: rgb(128 118 106 / 0.2);
 }
 
 .round-button:disabled {
-  opacity: 0.35;
+  opacity: 0.25;
   cursor: default;
-}
-
-.page-markers {
-  display: flex;
-  list-style: none;
-  padding: 0;
-}
-
-.page-markers button {
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 44px;
-}
-
-.page-markers button::before {
-  content: '';
-  width: 10px;
-  height: 10px;
-  border: 1.5px solid var(--gilt);
-  border-radius: 50%;
-  transition: background-color 0.2s;
-}
-
-.page-markers button:hover::before,
-.page-markers button[aria-current]::before {
-  background: var(--gilt);
 }
 
 /* Lightbox */
@@ -381,7 +254,7 @@ button {
   padding: 0;
   border: 0;
   color: var(--paper);
-  background: rgb(10 20 17 / 0.95);
+  background: #1b1917;
   touch-action: pinch-zoom;
 }
 
@@ -389,14 +262,18 @@ button {
   background: none;
 }
 
+.lightbox :focus-visible {
+  outline-color: var(--paper);
+}
+
 .lightbox figure {
   height: 100%;
-  padding: 68px 76px 24px;
+  padding: 20px 76px 14px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 16px;
+  gap: 10px;
 }
 
 .lightbox img {
@@ -408,13 +285,8 @@ button {
 
 .lightbox figcaption {
   flex: none;
-  text-align: center;
-}
-
-.lightbox-count {
-  display: block;
   font-size: 0.85rem;
-  color: var(--gilt);
+  font-variant-numeric: tabular-nums;
 }
 
 .lightbox .round-button {
@@ -439,9 +311,14 @@ button {
   right: 14px;
 }
 
-@media (max-width: 700px) {
+@media (orientation: portrait) {
   .lightbox figure {
-    padding: 68px 12px 84px;
+    padding: 68px 0 76px;
+  }
+
+  .lightbox figcaption {
+    position: absolute;
+    bottom: 32px;
   }
 
   .lightbox-prev,
@@ -451,32 +328,16 @@ button {
   }
 }
 
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-}
-
 @keyframes appear {
   from { opacity: 0; }
 }
 
 @keyframes slide-forward {
-  from { opacity: 0; transform: translateX(40px); }
+  from { opacity: 0; transform: translateX(24px); }
 }
 
 @keyframes slide-back {
-  from { opacity: 0; transform: translateX(-40px); }
-}
-
-@keyframes turn-left {
-  from { transform: rotateY(90deg); filter: brightness(0.75); }
-}
-
-@keyframes turn-right {
-  from { transform: rotateY(-90deg); filter: brightness(0.75); }
+  from { opacity: 0; transform: translateX(-24px); }
 }
 
 @media (prefers-reduced-motion: reduce) {

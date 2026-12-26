@@ -70,11 +70,11 @@ Add markdown files to `/public/content/guides/` and update the guides list in `s
 
 The book is a standalone page at `/holiday-photo-book/`, built from its own HTML entry (`holiday-photo-book/index.html`). When running `yarn dev` or `yarn preview`, include the trailing slash.
 
-To use your own photos:
+To change the photos:
 
-1. Resize them to about 1600px on the long edge and save them as JPG, PNG, WebP or AVIF (browsers can't show iPhone HEIC files).
+1. Resize them to about 1600px on the long edge, strip EXIF/GPS metadata, and save them as JPG, PNG, WebP or AVIF (browsers can't show iPhone HEIC files).
 2. Put them in `src/holiday-book/photos/`.
-3. Edit `src/holiday-book/bookData.js`, which holds the title, chapters, dates, locations, captions and photo filenames.
+3. Edit `src/holiday-book/bookData.js`, which holds the title, labels, captions, and each photo's filename and pixel size.
 
 The build fails if `bookData.js` names a photo that isn't in the folder. This repository and site are public, so anyone can see photos committed here.
 

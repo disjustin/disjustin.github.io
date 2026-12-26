@@ -1,15 +1,31 @@
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
 
 const MIN_DISTANCE = 50
 
-export function useSwipe(onPrevious, onNext) {
+export function useSwipe(elementRef, onPrevious, onNext) {
   const start = useRef(null)
+
+  // Chrome ignores the first tap after a fast flick unless the page claims the
+  // drag. React's touchmove listeners are passive, so they can't do that.
+  useEffect(() => {
+    const element = elementRef.current
+    const claimHorizontalDrag = (e) => {
+      if (!start.current || !e.cancelable || e.touches.length !== 1) return
+      const dx = e.touches[0].clientX - start.current.x
+      const dy = e.touches[0].clientY - start.current.y
+      if (Math.abs(dx) > Math.abs(dy)) e.preventDefault()
+    }
+    element.addEventListener('touchmove', claimHorizontalDrag, { passive: false })
+    return () => element.removeEventListener('touchmove', claimHorizontalDrag)
+  }, [elementRef])
 
   return {
     onTouchStart: (e) => {
-      // A second finger means pinch-to-zoom, not a page turn.
+      // A second finger means pinch-to-zoom, and dragging a zoomed-in photo
+      // pans it. Neither is a page turn.
+      const zoomed = window.visualViewport?.scale > 1.01
       start.current =
-        e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null
+        e.touches.length === 1 && !zoomed ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null
     },
     onTouchEnd: (e) => {
       if (!start.current) return
