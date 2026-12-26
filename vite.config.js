@@ -13,7 +13,7 @@ const checkBookPhotos = () => ({
   apply: 'build',
   buildStart() {
     const available = new Set(readdirSync(fromRoot('./src/holiday-book/photos')))
-    const missing = [book.cover, ...book.chapters.flatMap((chapter) => chapter.photos)]
+    const missing = [book.cover, ...book.pages]
       .map((photo) => photo.file)
       .filter((file) => !available.has(file))
     if (missing.length > 0) {

@@ -1,4 +1,4 @@
-const files = import.meta.glob(['./photos/*', '!./photos/*.md'], {
+const files = import.meta.glob('./photos/*', {
   eager: true,
   query: '?url',
   import: 'default',

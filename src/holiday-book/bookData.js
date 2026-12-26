@@ -1,156 +1,148 @@
 /**
- * All the words and photos in the book. Image files live in ./photos and are
- * referenced here by filename.
+ * All the words and photos in the book. Image files live in ./photos.
  *
- * Photo:   { file, alt, caption, position? }
- *          `position` is a CSS object-position (e.g. 'top') for photos whose
- *          subject gets cropped on the page. The full-size view never crops.
- * Chapter: { id, title, date, location, story, photos }
- *          `id` becomes the link to that spread (/holiday-photo-book/#id).
- *          The first photo fills the left page; one to three photos fit best.
+ * Photo: { file, width, height, alt, label?, caption }
+ *        `width` and `height` are the image's pixel size. The layout uses them
+ *        to show each photo whole, without cropping.
+ *        The filename, minus its number and extension, becomes the link to the
+ *        page: 03-gelato.jpg is at /holiday-photo-book/#gelato.
  */
 export const book = {
-  title: 'Home for the Holidays',
-  subtitle: 'Winter 2025',
-  note: 'A sample photo book',
+  title: 'A Year with Justin & Pauline — 2026',
   cover: {
-    file: 'cover.jpg',
-    alt: 'A piano in a dark room beside a glowing Christmas tree',
-    position: '85% center',
+    file: '00-cover-usmc-dress-blues.jpg',
+    width: 1068,
+    height: 1600,
+    alt: 'Justin in a dark suit and Pauline in her Marine Corps Dress Blues, standing between the American and Marine Corps flags',
+    caption:
+      'From fuzzy pig rugs to Dress Blues and the skies, oh the places J&P went as the year zoomed on by!',
   },
-  closing: {
-    title: 'Until next year',
-    message: 'Leftovers in the fridge, needles in the carpet, and one more book for the shelf.',
-  },
-  chapters: [
+  pages: [
     {
-      id: 'trimming-the-tree',
-      title: 'Trimming the tree',
-      date: 'December 6',
-      location: 'The living room',
-      story:
-        'The boxes came down from the attic, and every ornament came out with a story. It took all afternoon to hang them, mostly because of the stories.',
-      photos: [
-        {
-          file: 'tree-ornament-hands.jpg',
-          alt: 'A child in a white apron holding a white ornament with gold snowflakes',
-          caption: 'The good ornament, held with both hands.',
-        },
-        {
-          file: 'tree-red-baubles.jpg',
-          alt: 'Red and gold baubles hanging from evergreen branches',
-          caption: 'Red and gold, same as every year.',
-        },
-        {
-          file: 'tree-door-wreath.jpg',
-          alt: 'A green wreath with a red bow on a black front door',
-          caption: 'The wreath went up last.',
-        },
-      ],
+      file: '01-tufting-workshop.jpg',
+      width: 1200,
+      height: 1600,
+      alt: 'Justin and Pauline holding up two large tufted guinea pig rugs at a tufting workshop',
+      label: 'Tufting Workshop',
+      caption:
+        'We started the year with some yarn and a grin, tufting Hamilton and Hamlet right down to each chin!',
     },
     {
-      id: 'baking-day',
-      title: 'Baking day',
-      date: 'December 14',
-      location: 'The kitchen',
-      story:
-        'Three batches, one missing cookie cutter, and sprinkles in places we are still finding them. The first tray never made it to the tin.',
-      photos: [
-        {
-          file: 'baking-cutting-cookies.jpg',
-          alt: 'A hand scattering sprinkles over cut-out cookies on a baking tray',
-          caption: 'Head of the sprinkles department.',
-          position: '65% center',
-        },
-        {
-          file: 'baking-star-cookies.jpg',
-          alt: 'A stack of iced star-shaped cookies on a slate board',
-          caption: 'Cinnamon stars, before the crowd arrived.',
-        },
-        {
-          file: 'baking-hot-chocolate.jpg',
-          alt: 'A mug of hot chocolate on a wooden tray with a plaid blanket',
-          caption: 'Cocoa break on the porch.',
-        },
-      ],
+      file: '02-brazil-engagement.jpg',
+      width: 1600,
+      height: 1200,
+      alt: 'Justin and Pauline laughing beside pink flowers, holding a newspaper that says Rute & Anthony are engaged',
+      label: 'Engagement in Brazil',
+      caption:
+        "Then we flew to Brazil, our first South America flight, to cheer Rute and Anthony's engagement with pure delight!",
     },
     {
-      id: 'snow-days',
-      title: 'Snow days',
-      date: 'December 20',
-      location: 'The cabin',
-      story:
-        'It started snowing on the drive up and did not stop until morning. We lost a mitten, built a very small snowman, and stayed out until the lights came on.',
-      photos: [
-        {
-          file: 'snow-cabin-night.jpg',
-          alt: 'A small lit cabin in a snowy clearing under a night sky',
-          caption: 'Somebody left the lights on for us.',
-          position: '58% center',
-        },
-        {
-          file: 'snow-wooden-sled.jpg',
-          alt: 'An empty wooden sled on a snowy slope',
-          caption: 'Between runs.',
-          position: '30% center',
-        },
-        {
-          file: 'snow-tiny-snowman.jpg',
-          alt: 'A tiny snowman with twig arms standing on a bank of snow',
-          caption: 'Small, but very confident.',
-        },
-      ],
+      file: '03-gelato.jpg',
+      width: 1600,
+      height: 1200,
+      alt: 'Justin and Pauline holding up two cups of gelato with cartoon cows on them',
+      label: 'Gelato',
+      caption:
+        'Still dressed in our best, we scooped up a treat—two little cow cups of gelato, so cold and so sweet!',
     },
     {
-      id: 'christmas-day',
-      title: 'Christmas Day',
-      date: 'December 25',
-      location: 'By the fire',
-      story:
-        'Everyone was up before the sun. By noon the paper was in the fire, the good chocolate was open, and nobody had changed out of their pajamas.',
-      photos: [
-        {
-          file: 'christmas-fireplace.jpg',
-          alt: 'Logs burning brightly in a brick fireplace',
-          caption: 'First job of the morning.',
-        },
-        {
-          file: 'christmas-gift.jpg',
-          alt: 'A red snowflake-print present with a silver bow, beside silver tinsel',
-          caption: 'Too nicely wrapped to open. Almost.',
-          position: '75% center',
-        },
-        {
-          file: 'christmas-fudge.jpg',
-          alt: 'Pieces of chocolate fudge beside a red snowflake bauble',
-          caption: 'Fudge counts as breakfast today.',
-        },
-      ],
+      file: '04-dim-sum.jpg',
+      width: 1600,
+      height: 900,
+      alt: 'Justin and Pauline at a banquet hall table covered with dim sum baskets and tea',
+      label: 'Dim Sum',
+      caption:
+        'Next came a table piled high with dim sum, with steam baskets, hot tea, and full bellies—yum, yum!',
     },
     {
-      id: 'new-years-eve',
-      title: 'New Year’s Eve',
-      date: 'December 31',
-      location: 'Down at the harbor',
-      story:
-        'We bundled up and walked down to the water for the countdown. Cold hands, warm company, and a sky full of light.',
-      photos: [
-        {
-          file: 'newyear-fireworks.jpg',
-          alt: 'Fireworks over the silhouettes of sailing boats at dusk',
-          caption: 'The best seats were on the dock.',
-        },
-        {
-          file: 'newyear-toast.jpg',
-          alt: 'Two glasses of sparkling wine in front of a lit sparkler',
-          caption: 'To the year we had.',
-        },
-        {
-          file: 'newyear-sparkler.jpg',
-          alt: 'A hand holding a burning sparkler in the dark',
-          caption: 'And to the next one.',
-        },
-      ],
+      file: '05-tough-mudder.jpg',
+      width: 1600,
+      height: 1200,
+      alt: 'Justin and Pauline in Tough Mudder 3X and 2X headbands in front of the inflatable entrance arch',
+      label: 'Lake Elsinore Tough Mudder',
+      caption:
+        'At Lake Elsinore we laced up for a Tough Mudder run, with 3X and 2X headbands ready for mud and for fun!',
+    },
+    {
+      file: '06-meps-ship-date.jpg',
+      width: 1600,
+      height: 1200,
+      alt: 'Pauline holding a round United States Marine Corps plaque, standing beside Justin',
+      label: "Pauline's MEPS Ship Date",
+      caption:
+        "Then came Pauline's big ship date at MEPS, proud and true—one big hug before boot camp and starting anew.",
+    },
+    {
+      file: '07-oahu-garden-arch.jpg',
+      width: 1200,
+      height: 1600,
+      alt: 'Pauline and Justin standing under a vine-covered garden arch with green hills behind them',
+      label: 'Oahu',
+      caption:
+        "After boot camp we landed on Oahu's green shore, and paused 'neath a vine arch with blue skies galore!",
+    },
+    {
+      file: '08-oahu-beach-lawn.jpg',
+      width: 1200,
+      height: 1600,
+      alt: 'Pauline and Justin in hats and sunglasses on a lawn beside the ocean, with the sun behind them',
+      label: 'Oahu',
+      caption:
+        'With shades on our faces and sun on our backs, we soaked up the ocean and learned to relax.',
+    },
+    {
+      file: '09-oahu-sunset-overlook.jpg',
+      width: 1600,
+      height: 1200,
+      alt: 'Justin and Pauline at an overlook with a low sun over green valleys and mountains',
+      label: 'Oahu',
+      caption:
+        "We climbed to an overlook bathed in bright gold, watching Oahu's tall peaks as the sunset unrolled.",
+    },
+    {
+      file: '10-home-dinner-leave.jpg',
+      width: 1200,
+      height: 1600,
+      alt: 'Pauline and Justin at a small table at home with bowls of ramen, sashimi and kimchi',
+      label: 'Home Dinner on Leave',
+      caption:
+        'Back home on short leave, just a rare night for two—simple ramen, sashimi, and joy through and through!',
+    },
+    {
+      file: '11-pensacola-blue-angels.jpg',
+      width: 1600,
+      height: 1200,
+      alt: 'Justin and Pauline on a museum balcony with Blue Angels jets hanging behind them',
+      label: 'Pensacola',
+      caption:
+        'Next stop, Pensacola, where the Blue Angels fly—we smiled beneath jets hanging high in the sky!',
+    },
+    {
+      file: '12-pensacola-beach.jpg',
+      width: 1600,
+      height: 1200,
+      alt: 'Justin and Pauline in caps on a wide white sand beach',
+      label: 'Pensacola',
+      caption:
+        'We strolled on the sand where the Gulf breezes blow, with white beaches stretching as far as they go.',
+    },
+    {
+      file: '13-pensacola-ropes-course.jpg',
+      width: 1200,
+      height: 1600,
+      alt: 'Justin in mirrored sunglasses and a harness, with Pauline waving from the ropes course behind him',
+      label: 'Pensacola',
+      caption:
+        'Up high on the ropes course with harnesses tight, we balanced and waved from a sky-scraping height!',
+    },
+    {
+      file: '14-back-for-holidays.jpg',
+      width: 1200,
+      height: 1600,
+      alt: 'Pauline and Justin hugging and smiling at home',
+      label: 'Back for the Holidays',
+      caption:
+        "And right as the year wrapped its very last bow, Pauline's back for the holidays—and we're celebrating now!",
     },
   ],
 }
