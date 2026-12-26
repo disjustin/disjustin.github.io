@@ -9,6 +9,7 @@
     "deploy": "yarn build && gh-pages -d dist"
   },
   "dependencies": {
+    "@fontsource-variable/fraunces": "^6.0.0",
     "dompurify": "^3.3.1",
     "marked": "^17.0.1",
     "react": "^18.3.1",
